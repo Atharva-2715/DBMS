@@ -1,0 +1,246 @@
+ysql> CREATE DATABASE exp2b;
+Query OK, 1 row affected (0.003 sec)
+
+mysql> USE exp2b;
+Database changed
+mysql> CREATE TABLE Employee(empid INT PRIMARY KEY AUTO_INCREMENT,first_name varchar(10),last_name varchar(20), salary INT, jod DATE, dept varchar(10));
+Query OK, 0 rows affected (0.008 sec)
+
+mysql> INSERT INTO Employee VALUES ("Atharva","Sakpal",10000,2005/01/27,"IT");
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO Employee (first_name, last_name, salary, jod, dept) VALUES ("Atharva","Sakpal",10000,2001/7,"Imysql> INSERT INTO Employee VALUES ("Atharva","Sakpal"
+mysql> INSERT INTO Employee (first_name, last_name, salary, jod, dept) VALUES ("Atharva","Sakpal",1000, 2025/01/28,"IT");
+ERROR 1292 (22007): Incorrect date value: '72.32142857' for column 'jod' at row 1
+mysql> INSERT INTO Employee (first_name, last_name, salary, jod, dept) VALUES ("Atharva","Sakpal",1000, 2025-01-28,"IT");
+ERROR 1292 (22007): Incorrect date value: '1996' for column 'jod' at row 1
+mysql> INSERT INTO Employee (first_name, last_name, salary, jod, dept) VALUES ("Atharva","Sakpal",1000, '2025-01-28',"IT");
+Query OK, 1 row affected (0.002 sec)
+
+mysql> INSERT INTO Employee (first_name, last_name, salary, jod, dept) VALUES
+    -> ("Jnahvi","Zarekar",20000,'2025-01-29',"hr"),
+    -> ("Ashutosh","Patil",20202,'2021-01-3',"IT"),
+    -> ("Sakshi","patil",88888,'2020-10-29',"hr"),
+    -> ("Shiva","Thakur",19191,'2012-10-30',"IT"),
+    -> ("Ashmit","vavhal",81881,'2025-06-26',"HR"),
+    -> ("Karan","Wakhare",51511,'2023-07-25',"Lawyer"),
+    -> ("Prajwal","Shinde",71711,'2022-02-27',"IT");
+Query OK, 7 rows affected (0.002 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> SELECT first_name, last_name FROM TABLE Employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLE Employee' at line 1
+mysql> SELECT first_name, last_name FROM Employee;
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| Atharva    | Sakpal    |
+| Jnahvi     | Zarekar   |
+| Ashutosh   | Patil     |
+| Sakshi     | patil     |
+| Shiva      | Thakur    |
+| Ashmit     | vavhal    |
+| Karan      | Wakhare   |
+| Prajwal    | Shinde    |
++------------+-----------+
+8 rows in set (0.001 sec)
+
+mysql> SELECT UNIQUE dept FROM Employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UNIQUE dept FROM Employee' at line 1
+mysql> SELECT DISTINCT  dept FROM Employee;
++--------+
+| dept   |
++--------+
+| IT     |
+| hr     |
+| Lawyer |
++--------+
+3 rows in set (0.001 sec)
+
+mysql> SELECT first_name, year(jod), month(jod), day(jod) FROM Employee;
++------------+-----------+------------+----------+
+| first_name | year(jod) | month(jod) | day(jod) |
++------------+-----------+------------+----------+
+| Atharva    |      2025 |          1 |       28 |
+| Jnahvi     |      2025 |          1 |       29 |
+| Ashutosh   |      2021 |          1 |        3 |
+| Sakshi     |      2020 |         10 |       29 |
+| Shiva      |      2012 |         10 |       30 |
+| Ashmit     |      2025 |          6 |       26 |
+| Karan      |      2023 |          7 |       25 |
+| Prajwal    |      2022 |          2 |       27 |
++------------+-----------+------------+----------+
+8 rows in set (0.002 sec)
+
+mysql> SELECT * FROM Employee ORDER BY COLUMN Salary;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN Salary' at line 1
+mysql> SELECT * FROM Employee ORDER BY Salary ASC;
++-------+------------+-----------+--------+------------+--------+
+| empid | first_name | last_name | salary | jod        | dept   |
++-------+------------+-----------+--------+------------+--------+
+|     1 | Atharva    | Sakpal    |   1000 | 2025-01-28 | IT     |
+|     5 | Shiva      | Thakur    |  19191 | 2012-10-30 | IT     |
+|     2 | Jnahvi     | Zarekar   |  20000 | 2025-01-29 | hr     |
+|     3 | Ashutosh   | Patil     |  20202 | 2021-01-03 | IT     |
+|     7 | Karan      | Wakhare   |  51511 | 2023-07-25 | Lawyer |
+|     8 | Prajwal    | Shinde    |  71711 | 2022-02-27 | IT     |
+|     6 | Ashmit     | vavhal    |  81881 | 2025-06-26 | HR     |
+|     4 | Sakshi     | patil     |  88888 | 2020-10-29 | hr     |
++-------+------------+-----------+--------+------------+--------+
+8 rows in set (0.000 sec)
+
+mysql> SELECT * FROM Employee WHERE first_name BEGINS WITH 'A';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'BEGINS WITH 'A'' at line 1
+mysql> SELECT * FROM Employee WHERE first_name LIKE 'A%';
++-------+------------+-----------+--------+------------+------+
+| empid | first_name | last_name | salary | jod        | dept |
++-------+------------+-----------+--------+------------+------+
+|     1 | Atharva    | Sakpal    |   1000 | 2025-01-28 | IT   |
+|     3 | Ashutosh   | Patil     |  20202 | 2021-01-03 | IT   |
+|     6 | Ashmit     | vavhal    |  81881 | 2025-06-26 | HR   |
++-------+------------+-----------+--------+------------+------+
+3 rows in set (0.002 sec)
+
+mysql> UPDATE Employee
+    -> salary = salary + 5000
+    -> WHERE salary < 20000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '= salary + 5000
+WHERE salary < 20000' at line 2
+mysql> UPDATE Employee SET salary = salary + 5000 WHERE salary < 20000;
+Query OK, 2 rows affected (0.004 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> DELETE dept FROM Employee WHERE empid = 5;
+ERROR 1109 (42S02): Unknown table 'dept' in MULTI DELETE
+mysql> DELETE COLUMN dept FROM TABLE Employee WHERE empid = 5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN dept FROM TABLE Employee WHERE empid = 5' at line 1
+mysql> UPDATE Employee
+    -> SET dept=NULL
+    -> WHERE empid = 4;
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM TABLE Employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLE Employee' at line 1
+mysql> SELECT * FROM Employee;
++-------+------------+-----------+--------+------------+--------+
+| empid | first_name | last_name | salary | jod        | dept   |
++-------+------------+-----------+--------+------------+--------+
+|     1 | Atharva    | Sakpal    |   6000 | 2025-01-28 | IT     |
+|     2 | Jnahvi     | Zarekar   |  20000 | 2025-01-29 | hr     |
+|     3 | Ashutosh   | Patil     |  20202 | 2021-01-03 | IT     |
+|     4 | Sakshi     | patil     |  88888 | 2020-10-29 | NULL   |
+|     5 | Shiva      | Thakur    |  24191 | 2012-10-30 | IT     |
+|     6 | Ashmit     | vavhal    |  81881 | 2025-06-26 | HR     |
+|     7 | Karan      | Wakhare   |  51511 | 2023-07-25 | Lawyer |
+|     8 | Prajwal    | Shinde    |  71711 | 2022-02-27 | IT     |
++-------+------------+-----------+--------+------------+--------+
+8 rows in set (0.001 sec)
+
+mysql> SELECT dept, MIN(salary) AS MIN_SALARY
+    -> FROM Employee
+    -> GROUP BY dept;
++--------+------------+
+| dept   | MIN_SALARY |
++--------+------------+
+| IT     |       6000 |
+| hr     |      20000 |
+| NULL   |      88888 |
+| Lawyer |      51511 |
++--------+------------+
+4 rows in set (0.003 sec)
+
+mysql> SELECT dept, AVG(salary) AS AVG_SALARY
+    -> FROM Employee
+    -> GROUP BY dept
+    -> ORDER BY AVG_SALARY ASC;
++--------+------------+
+| dept   | AVG_SALARY |
++--------+------------+
+| IT     | 30526.0000 |
+| hr     | 50940.5000 |
+| Lawyer | 51511.0000 |
+| NULL   | 88888.0000 |
++--------+------------+
+4 rows in set (0.002 sec)
+
+mysql> CREATE TABLE Employee2(emp_id INT PRIMARY KEY AUTO_INCREMENT, name varchar(20), city varchar(10),Company varchar(10),Salary INT);
+Query OK, 0 rows affected (0.008 sec)
+
+mysql> INSERT INTO Employee (name, city, company, salary) VALUES
+    -> ("Atharva","Pune","IBM", 200000),
+    -> ("janhvi","mumbai","infosys", 200000)
+    -> ,("akshobhya","Pune","IBM", 2000000),
+    -> ("Shiva","Mumbai","IBM", 190000);
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> INSERT INTO Employee (name, city, company, salary) VALUES ("Atharva","Pune","IBM", 200000), ("janhvi","mumbai","infosys", 200000) ,("akshobhya","Pune","IBM", 2000000), ("Shiva","Mumbai","IBM", 190000);
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> INSERT INTO Employee2(name, city, company, salary) VALUES ("Atharva","Pune","IBM", 200000), ("janhvi","mumbai","infosys", 200000) ,("akshobhya","Pune","IBM", 2000000), ("Shiva","Mumbai","IBM", 190000);
+Query OK, 4 rows affected (0.003 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Employee2 WHERE Company="IBM" AND CITY="PUNE";
++--------+-----------+------+---------+---------+
+| emp_id | name      | city | Company | Salary  |
++--------+-----------+------+---------+---------+
+|      1 | Atharva   | Pune | IBM     |  200000 |
+|      3 | akshobhya | Pune | IBM     | 2000000 |
++--------+-----------+------+---------+---------+
+2 rows in set (0.001 sec)
+
+mysql> SELECT name, city FROM Employee2 COMPANY="INFOSYS" OR SALARY > 30000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '="INFOSYS" OR SALARY > 30000' at line 1
+mysql> SELECT name, city FROM Employee2 WHERE COMPANY="INFOSYS" OR SALARY > 30000;
++-----------+--------+
+| name      | city   |
++-----------+--------+
+| Atharva   | Pune   |
+| janhvi    | mumbai |
+| akshobhya | Pune   |
+| Shiva     | Mumbai |
++-----------+--------+
+4 rows in set (0.001 sec)
+
+mysql> SELECT name FROM EMPLOYEE2 WHERE COMPANY = "IBM" AND CITY != "MUMBAI";
++-----------+
+| name      |
++-----------+
+| Atharva   |
+| akshobhya |
++-----------+
+2 rows in set (0.000 sec)
+
+mysql> SELECT Company, MAX(SALARY)
+    -> FROM Employee2
+    -> ORDER BY ASC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ASC' at line 3
+mysql> SELECT Company, MAX(SALARY) AS MAX_SALARY FROM Employee2 ORDER BY ASC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ASC' at line 1
+mysql> SELECT Company, MAX(SALARY) AS MAX_SALARY FROM Employee2 GROUP BY COMPANY ORDER BY MAX_SALARY ASC;
++---------+------------+
+| Company | MAX_SALARY |
++---------+------------+
+| infosys |     200000 |
+| IBM     |    2000000 |
++---------+------------+
+2 rows in set (0.001 sec)
+
+mysql> SELECT Company,mysql> 
+    -> 
+    -> ;
+ERROR: 
+No query specified
+
+mysql> SELECT COMPANY FROM Employee2 
+    -> GROUP BY Company 
+    -> HAVING AVG(SALARY) > ()
+    -> 
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 3
+mysql> SELECT COMPANY
+    -> FROM Employee2
+    -> GROUP BY Company
+    -> HAVING AVG(Salary) > (
+    -> SELECT AVG(Salary)
+    -> FROM Employee2
+    -> WHERE Company = "IBM");
+Empty set (0.001 sec)

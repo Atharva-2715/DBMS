@@ -1,0 +1,114 @@
+mysql> CREATE DATABASE exp2DB;
+Query OK, 1 row affected (0.003 sec)
+
+mysql> CREATE TABLE Student (studid INT NOT NULL, name varchar (30), city varchar (20), marks INT NOT NULL);
+ERROR 1046 (3D000): No database selected
+mysql> USE exp2DB;
+Database changed
+mysql> CREATE TABLE Student (studid INT NOT NULL, name varchar (30), city varchar (20), marks INT NOT NULL);
+Query OK, 0 rows affected (0.008 sec)
+
+mysql> CREATE TABLE Employee(empid INT NOT NULL, name varchar (30), city varchar (20), salary INT NOT NULL, doj DATE, dept varchar (10));
+Query OK, 0 rows affected (0.009 sec)
+
+mysql> CREATE TABLE Weather(cityid INT NOT NULL, cityName varchar(15), minTemp INT , maxTemp INT);
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> SHOW TABLES;
++------------------+
+| Tables_in_exp2db |
++------------------+
+| Employee         |
+| Student          |
+| Weather          |
++------------------+
+3 rows in set (0.002 sec)
+
+mysql> ALTER TABLE Student 
+    -> MODIFY COLUMN studid INT NOT NULL,
+    -> MODIFY COLUMN name varchar (26) NOT NULL,
+    -> MODIFY COLUMN city varchar (10) NOT NULL,
+    -> MODIFY COLUMN marks INT NOT NULL;
+Query OK, 0 rows affected (0.018 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Employee                                                                                                                                                          -> MODIFY COLUMN empid INT NOT NULL,
+    -> MODIFY COLUMN name varchar (26) NOT NULL,
+    -> MODIFY COLUMN city varchar (20) NOT NULL,
+    -> MODIFY COLUMN salary INT NOT NULL,
+    -> MODIFY COLUMN doj DATE NOT NULL,
+    -> MODIFY COLUMN dept varchar (10) NOT NULL;
+Query OK, 0 rows affected (0.018 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student ADD CONSTRAINT pk_student PRIMARY KEY (stdid);
+ERROR 1072 (42000): Key column 'stdid' doesn't exist in table
+mysql> ALTER TABLE Student ADD CONSTRAINT pk_student PRIMARY KEY (stuid);
+ERROR 1072 (42000): Key column 'stuid' doesn't exist in table
+mysql> ALTER TABLE Student ADD CONSTRAINT pk_student PRIMARY KEY (studid);
+Query OK, 0 rows affected (0.011 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE VIEW JoiningInfo AS SELECT empid, name, doj FROM Employee;
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> CREATE INDEX idx_studentid ON Student (studid);
+Query OK, 0 rows affected (0.005 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE INDEX idx_empid ON Employee (empid);
+Query OK, 0 rows affected (0.006 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE INDEX idx_cityid ON Weather (cityid);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SHOW INDEX FROM Employee;
++----------+------------+-----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table    | Non_unique | Key_name  | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++----------+------------+-----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Employee |          1 | idx_empid |            1 | empid       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++----------+------------+-----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+1 row in set (0.004 sec)
+
+mysql> CREATE VIEW marksInfo AS SELECT studid, marks FROM Student;
+Query OK, 0 rows affected (0.002 sec)
+
+mysql> ALTER TABLE Weather TO WeatherData;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TO WeatherData' at line 1
+mysql> RENAME TABLE Weather TO WeatherData;
+Query OK, 0 rows affected (0.007 sec)
+
+mysql> DROP COLUMN cityName FROM WeatherData;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN cityName FROM WeatherData' at line 1
+mysql> DROP COLUMN cityName FROM TABLE WeatherData;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN cityName FROM TABLE WeatherData' at line 1
+mysql> ALTER TABLE WeatherData DROP COLUMN cityName;
+Query OK, 0 rows affected (0.015 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student ADD COLUMN Grade;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> ALTER TABLE Student ADD COLUMN Grade varchar(2);
+Query OK, 0 rows affected (0.015 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE Student MODIFY  COLUMN Grade varchar(17);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Student VALUES
+    -> (01,Atharva,PUNE,100,Distinction),
+    -> (02,Janhvi, badlapur, 100, Distinction);
+ERROR 1054 (42S22): Unknown column 'Atharva' in 'field list'
+mysql> INSERT INTO Student VALUES (01,"Atharva","PUNE",100,"Distinction"), (02,"Janhvi", "badlapur", 100, "Distinction");
+Query OK, 2 rows affected (0.002 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> CREATE VIEW DistinctionStudents AS SELECT * FROM Student WHERE Grade="Distinction";
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> ALTER TABLE Student MODIFY StudID INT AUTO_INCREMENT;
+Query OK, 2 rows affected (0.017 sec)
+Records: 2  Duplicates: 0  Warnings: 0

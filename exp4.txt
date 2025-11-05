@@ -1,0 +1,71 @@
+Steps to Run Your MySQL Procedure in Command Line Client
+
+Open MySQL Command Line Client
+• When prompted, enter your root password.
+• You’ll see a prompt like:
+• mysql>
+Create and Select a Database
+If you don’t already have one:
+
+CREATE DATABASE library;
+USE library;
+Create the Required Tables
+CREATE TABLE Borrower (
+roll_no INT,
+name VARCHAR(20),
+DOI DATE,
+book_name VARCHAR(20),
+status VARCHAR(10)
+);
+
+CREATE TABLE Fine (
+roll_no INT,
+fine_date DATE,
+amount INT
+);
+
+
+INSERT INTO Borrower VALUES
+(12, 'patel', '2018-07-01', 'xyz', 'issued'),
+(14, 'shinde', '2018-06-01', 'oop', 'issued'),
+(16, 'bhangale', '2018-05-01', 'coa', 'returned'),
+(18, 'rebello', '2018-06-15', 'toc', 'returned'),
+(20, 'patil', '2018-05-15', 'mp', 'issued');
+
+Write the Procedure (Important — Change the Delimiter)
+By default, MySQL ends commands at ;, but procedures contain many ; inside them,
+so we temporarily change the delimiter.
+
+DELIMITER //
+CREATE PROCEDURE B(roll_new INT, book_name VARCHAR(20))
+BEGIN
+DECLARE X INT;
+DECLARE CONTINUE HANDLER FOR NOT FOUND
+BEGIN
+SELECT 'NOT FOUND';
+END;
+SELECT DATEDIFF(CURDATE(), DOI)
+INTO X
+FROM Borrower
+WHERE roll_no = roll_new;
+IF (X > 15 AND X < 30) THEN
+INSERT INTO Fine VALUES (roll_new, CURDATE(), (X * 5));
+END IF;
+IF (X > 30) THEN
+INSERT INTO Fine VALUES (roll_new, CURDATE(), (X * 50));
+END IF;
+UPDATE Borrower
+SET status = 'returned'
+WHERE roll_no = roll_new;
+END;
+//
+DELIMITER ;
+
+This will create your stored procedure.
+Execute / Call the Procedure
+
+CALL B(12, 'xyz');
+Check the Output
+SELECT * FROM Fine;
+
+You’ll see rows inserted with calculated fine values.
