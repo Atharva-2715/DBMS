@@ -1,4 +1,4 @@
-ysql> CREATE DATABASE exp2b;
+mysql> CREATE DATABASE exp2b;
 Query OK, 1 row affected (0.003 sec)
 
 mysql> USE exp2b;
@@ -44,8 +44,6 @@ mysql> SELECT first_name, last_name FROM Employee;
 +------------+-----------+
 8 rows in set (0.001 sec)
 
-mysql> SELECT UNIQUE dept FROM Employee;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UNIQUE dept FROM Employee' at line 1
 mysql> SELECT DISTINCT  dept FROM Employee;
 +--------+
 | dept   |
@@ -71,8 +69,6 @@ mysql> SELECT first_name, year(jod), month(jod), day(jod) FROM Employee;
 +------------+-----------+------------+----------+
 8 rows in set (0.002 sec)
 
-mysql> SELECT * FROM Employee ORDER BY COLUMN Salary;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN Salary' at line 1
 mysql> SELECT * FROM Employee ORDER BY Salary ASC;
 +-------+------------+-----------+--------+------------+--------+
 | empid | first_name | last_name | salary | jod        | dept   |
@@ -88,8 +84,7 @@ mysql> SELECT * FROM Employee ORDER BY Salary ASC;
 +-------+------------+-----------+--------+------------+--------+
 8 rows in set (0.000 sec)
 
-mysql> SELECT * FROM Employee WHERE first_name BEGINS WITH 'A';
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'BEGINS WITH 'A'' at line 1
+
 mysql> SELECT * FROM Employee WHERE first_name LIKE 'A%';
 +-------+------------+-----------+--------+------------+------+
 | empid | first_name | last_name | salary | jod        | dept |
@@ -100,27 +95,16 @@ mysql> SELECT * FROM Employee WHERE first_name LIKE 'A%';
 +-------+------------+-----------+--------+------------+------+
 3 rows in set (0.002 sec)
 
-mysql> UPDATE Employee
-    -> salary = salary + 5000
-    -> WHERE salary < 20000;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '= salary + 5000
-WHERE salary < 20000' at line 2
 mysql> UPDATE Employee SET salary = salary + 5000 WHERE salary < 20000;
 Query OK, 2 rows affected (0.004 sec)
 Rows matched: 2  Changed: 2  Warnings: 0
 
-mysql> DELETE dept FROM Employee WHERE empid = 5;
-ERROR 1109 (42S02): Unknown table 'dept' in MULTI DELETE
-mysql> DELETE COLUMN dept FROM TABLE Employee WHERE empid = 5;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN dept FROM TABLE Employee WHERE empid = 5' at line 1
 mysql> UPDATE Employee
     -> SET dept=NULL
     -> WHERE empid = 4;
 Query OK, 1 row affected (0.002 sec)
 Rows matched: 1  Changed: 1  Warnings: 0
 
-mysql> SELECT * FROM TABLE Employee;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TABLE Employee' at line 1
 mysql> SELECT * FROM Employee;
 +-------+------------+-----------+--------+------------+--------+
 | empid | first_name | last_name | salary | jod        | dept   |
@@ -166,14 +150,6 @@ mysql> SELECT dept, AVG(salary) AS AVG_SALARY
 mysql> CREATE TABLE Employee2(emp_id INT PRIMARY KEY AUTO_INCREMENT, name varchar(20), city varchar(10),Company varchar(10),Salary INT);
 Query OK, 0 rows affected (0.008 sec)
 
-mysql> INSERT INTO Employee (name, city, company, salary) VALUES
-    -> ("Atharva","Pune","IBM", 200000),
-    -> ("janhvi","mumbai","infosys", 200000)
-    -> ,("akshobhya","Pune","IBM", 2000000),
-    -> ("Shiva","Mumbai","IBM", 190000);
-ERROR 1054 (42S22): Unknown column 'name' in 'field list'
-mysql> INSERT INTO Employee (name, city, company, salary) VALUES ("Atharva","Pune","IBM", 200000), ("janhvi","mumbai","infosys", 200000) ,("akshobhya","Pune","IBM", 2000000), ("Shiva","Mumbai","IBM", 190000);
-ERROR 1054 (42S22): Unknown column 'name' in 'field list'
 mysql> INSERT INTO Employee2(name, city, company, salary) VALUES ("Atharva","Pune","IBM", 200000), ("janhvi","mumbai","infosys", 200000) ,("akshobhya","Pune","IBM", 2000000), ("Shiva","Mumbai","IBM", 190000);
 Query OK, 4 rows affected (0.003 sec)
 Records: 4  Duplicates: 0  Warnings: 0
@@ -187,8 +163,7 @@ mysql> SELECT * FROM Employee2 WHERE Company="IBM" AND CITY="PUNE";
 +--------+-----------+------+---------+---------+
 2 rows in set (0.001 sec)
 
-mysql> SELECT name, city FROM Employee2 COMPANY="INFOSYS" OR SALARY > 30000;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '="INFOSYS" OR SALARY > 30000' at line 1
+
 mysql> SELECT name, city FROM Employee2 WHERE COMPANY="INFOSYS" OR SALARY > 30000;
 +-----------+--------+
 | name      | city   |
@@ -209,12 +184,7 @@ mysql> SELECT name FROM EMPLOYEE2 WHERE COMPANY = "IBM" AND CITY != "MUMBAI";
 +-----------+
 2 rows in set (0.000 sec)
 
-mysql> SELECT Company, MAX(SALARY)
-    -> FROM Employee2
-    -> ORDER BY ASC;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ASC' at line 3
-mysql> SELECT Company, MAX(SALARY) AS MAX_SALARY FROM Employee2 ORDER BY ASC;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ASC' at line 1
+
 mysql> SELECT Company, MAX(SALARY) AS MAX_SALARY FROM Employee2 GROUP BY COMPANY ORDER BY MAX_SALARY ASC;
 +---------+------------+
 | Company | MAX_SALARY |
@@ -224,18 +194,8 @@ mysql> SELECT Company, MAX(SALARY) AS MAX_SALARY FROM Employee2 GROUP BY COMPANY
 +---------+------------+
 2 rows in set (0.001 sec)
 
-mysql> SELECT Company,mysql> 
-    -> 
-    -> ;
-ERROR: 
-No query specified
 
-mysql> SELECT COMPANY FROM Employee2 
-    -> GROUP BY Company 
-    -> HAVING AVG(SALARY) > ()
-    -> 
-    -> ;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 3
+
 mysql> SELECT COMPANY
     -> FROM Employee2
     -> GROUP BY Company
