@@ -32,7 +32,7 @@ mysql> ALTER TABLE Student
 Query OK, 0 rows affected (0.018 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
-mysql> ALTER TABLE Employee                                                                                                                                                          -> MODIFY COLUMN empid INT NOT NULL,
+mysql> ALTER TABLE Employee                                                                                                                                       -> MODIFY COLUMN empid INT NOT NULL,
     -> MODIFY COLUMN name varchar (26) NOT NULL,
     -> MODIFY COLUMN city varchar (20) NOT NULL,
     -> MODIFY COLUMN salary INT NOT NULL,
@@ -65,31 +65,19 @@ Query OK, 0 rows affected (0.008 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
 mysql> SHOW INDEX FROM Employee;
-+----------+------------+-----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
-| Table    | Non_unique | Key_name  | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
-+----------+------------+-----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
-| Employee |          1 | idx_empid |            1 | empid       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
-+----------+------------+-----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+
 1 row in set (0.004 sec)
 
 mysql> CREATE VIEW marksInfo AS SELECT studid, marks FROM Student;
 Query OK, 0 rows affected (0.002 sec)
 
-mysql> ALTER TABLE Weather TO WeatherData;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'TO WeatherData' at line 1
 mysql> RENAME TABLE Weather TO WeatherData;
 Query OK, 0 rows affected (0.007 sec)
 
-mysql> DROP COLUMN cityName FROM WeatherData;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN cityName FROM WeatherData' at line 1
-mysql> DROP COLUMN cityName FROM TABLE WeatherData;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN cityName FROM TABLE WeatherData' at line 1
 mysql> ALTER TABLE WeatherData DROP COLUMN cityName;
 Query OK, 0 rows affected (0.015 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
-mysql> ALTER TABLE Student ADD COLUMN Grade;
-ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
 mysql> ALTER TABLE Student ADD COLUMN Grade varchar(2);
 Query OK, 0 rows affected (0.015 sec)
 Records: 0  Duplicates: 0  Warnings: 0
@@ -98,10 +86,6 @@ mysql> ALTER TABLE Student MODIFY  COLUMN Grade varchar(17);
 Query OK, 0 rows affected (0.008 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 
-mysql> INSERT INTO Student VALUES
-    -> (01,Atharva,PUNE,100,Distinction),
-    -> (02,Janhvi, badlapur, 100, Distinction);
-ERROR 1054 (42S22): Unknown column 'Atharva' in 'field list'
 mysql> INSERT INTO Student VALUES (01,"Atharva","PUNE",100,"Distinction"), (02,"Janhvi", "badlapur", 100, "Distinction");
 Query OK, 2 rows affected (0.002 sec)
 Records: 2  Duplicates: 0  Warnings: 0
